@@ -1,0 +1,162 @@
+/* ================= ABOUT ================= */
+body {
+  background: linear-gradient(135deg, #e0f2f1 0%, #fff3e0 100%);
+  background-attachment: fixed;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.about {
+  padding: 100px 60px 80px;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ================= TOP ROW ================= */
+.about-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-text { flex: 1; }
+
+.about-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #513d2c;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* ================= IMAGES (overlapping) ================= */
+.about-images {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 400px;
+}
+
+.about-images img {
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.img1 { width: 300px; height: 380px; position: relative; z-index: 2; }
+
+.img2 {
+  width: 200px; height: 250px;
+  position: absolute; left: -10px; bottom: -30px; z-index: 1;
+}
+
+.img3 {
+  width: 200px; height: 240px;
+  position: absolute; bottom: -120px; right: 130px;
+  z-index: 3; border-radius: 20px; object-fit: cover;
+}
+
+/* ================= FEATURES ================= */
+.about-features {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  gap: 30px;
+  margin-top: 200px;
+  flex-wrap: wrap;
+}
+
+.feature { max-width: 250px; }
+
+.icon {
+  width: 60px; height: 60px;
+  background: #8b6b4f;
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 24px;
+}
+
+.feature h4 {
+  font-family: 'Playfair Display', serif;
+  color: #573d26;
+  margin-bottom: 8px;
+}
+
+.feature p { font-size: 0.9rem; color: #777; }
+
+/* ── TABLET LANDSCAPE (≤1024px) ── */
+@media (max-width: 1024px) {
+  .about { padding: 90px 40px 60px; }
+
+  .about-top { gap: 40px; }
+
+  .about-text h1 { font-size: 2.4rem; }
+
+  .img1 { width: 260px; height: 320px; }
+  .img2 { width: 170px; height: 210px; }
+  .img3 { width: 170px; height: 200px; right: 100px; bottom: -100px; }
+
+  .about-features { margin-top: 160px; }
+}
+
+/* ── TABLET PORTRAIT (≤768px) ── */
+@media (max-width: 768px) {
+  .about { padding: 90px 28px 50px; }
+
+  .about-top {
+    flex-direction: column;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .about-text h1 { font-size: 2rem; }
+
+  /* Simplify images — just show img1 */
+  .about-images {
+    width: 100%;
+    justify-content: center;
+    min-height: unset;
+  }
+
+  .img1 {
+    width: 80%;
+    max-width: 320px;
+    height: 280px;
+    position: static;
+  }
+
+  .img2, .img3 { display: none; }
+
+  .about-features {
+    margin-top: 40px;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .feature { max-width: 200px; }
+}
+
+/* ── MOBILE (≤480px) ── */
+@media (max-width: 480px) {
+  .about { padding: 80px 16px 40px; }
+
+  .about-text h1 { font-size: 1.7rem; }
+
+  .img1 { width: 100%; max-width: 100%; height: 220px; }
+
+  .about-features { flex-direction: column; align-items: center; gap: 28px; }
+
+  .feature { max-width: 100%; }
+}

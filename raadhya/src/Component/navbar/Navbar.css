@@ -1,0 +1,166 @@
+/* ================= NAVBAR ================= */
+.navbar {
+  width: 100%;
+  background: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: #4A3F3A;
+  margin: 0;
+  line-height: 1;
+}
+
+.tagline {
+  font-size: 11px;
+  font-weight: 500;
+  color: #2f2626;
+  margin-top: 3px;
+  letter-spacing: 0.8px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4A3F3A;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #000;
+}
+
+/* RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart {
+  text-decoration: none;
+  color: #4A3F3A;
+  position: relative;
+  font-size: 15px;
+}
+
+.cart:hover { color: #000; }
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: #ff8c73;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signin-btn {
+  padding: 7px 14px;
+  background-color: #f8e3bf;
+  color: #3f3530;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: 0.3s;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.signin-btn:hover { background-color: #f0d5a8; }
+
+/* HAMBURGER — hidden on desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #4A3F3A;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+/* ── TABLET (≤1024px) ── */
+@media (max-width: 1024px) {
+  .nav-links { gap: 24px; }
+  .nav-links a { font-size: 14px; }
+  .nav-container { padding: 14px 20px; }
+}
+
+/* ── MOBILE (≤768px) ── */
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+
+  .signin-btn { display: none; }
+
+  /* Full-screen slide-in menu */
+  .nav-links {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+
+  .nav-links.open { transform: translateX(0); }
+
+  .nav-links a { font-size: 1.3rem; color: #4A3F3A; }
+
+  .logo { font-size: 18px; }
+  .tagline { display: none; }
+}
+
+/* ── SMALL PHONE (≤400px) ── */
+@media (max-width: 400px) {
+  .nav-container { padding: 12px 14px; }
+  .logo { font-size: 16px; }
+  .cart { font-size: 13px; }
+}
